@@ -16,9 +16,7 @@ namespace ezZkvi.Projekat2
     /// </summary>
     public static class ImportCsvAnaliza
     {
-        // =====================================================================
-        // ImportCsv0 - BASELINE (netaknuta logika originalne metode)
-        // =====================================================================
+        // netaknuta logika originalne metode
         public static (string? greska, int dodano, int preskoceno) ImportCsv0(
             bool predmetPostoji,
             bool imaPristupPredmetu,
@@ -130,9 +128,7 @@ namespace ezZkvi.Projekat2
             return (null, dodano, preskoceno);
         }
 
-        // =====================================================================
-        // Helper: kopija ParsirajCsvLiniju iz kontrolera (ista logika)
-        // =====================================================================
+        // kopija ParsirajCsvLiniju iz kontrolera (ista logika)
         public static List<string> ParsirajCsvLiniju(string linija)
         {
             var rezultat = new List<string>();
