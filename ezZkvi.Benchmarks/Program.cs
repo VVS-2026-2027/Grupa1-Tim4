@@ -50,4 +50,7 @@ public class ImportCsvBenchmarks
 
     [Benchmark]
     public object ImportCsv3() => Pokreni(ImportCsvTuning.ImportCsv3);
+
+    [Benchmark]
+    public object ImportCsv4() => Pokreni(ImportCsvTuning.ImportCsv4);
 }

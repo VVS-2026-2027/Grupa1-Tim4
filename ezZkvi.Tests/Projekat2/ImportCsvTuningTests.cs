@@ -81,5 +81,12 @@ namespace ezZkvi.Tests.Projekat2
             foreach (var csv in Scenariji())
                 Assert.AreEqual(Izvrsi(ImportCsvAnaliza.ImportCsv0, csv), Izvrsi(ImportCsvTuning.ImportCsv3, csv));
         }
+
+        [TestMethod]
+        public void ImportCsv4_DajeIsteRezultateKaoBaseline()
+        {
+            foreach (var csv in Scenariji())
+                Assert.AreEqual(Izvrsi(ImportCsvAnaliza.ImportCsv0, csv), Izvrsi(ImportCsvTuning.ImportCsv4, csv));
+        }
     }
 }
