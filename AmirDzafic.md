@@ -29,9 +29,9 @@ Proširenje nije potrebno: metoda ima V(G) = 13 (ručno), odnosno 18 (Code Metri
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
 - **Rukom nacrtan kontrolni graf (CFG):**
-  ![alt text](dodatak_izvjestaju/Amir_Džafić/slika1.jpg)
+  ![alt text](dodatak_izvjestaja/Amir_Džafić/slika1.jpg)
 - **Screenshot IDE Code Metrics alata:**
-  ![alt text](dodatak_izvjestaju/Amir_Džafić/slika2.png)
+  ![alt text](dodatak_izvjestaja/Amir_Džafić/slika2.png)
 - **Raspisane putanje u kontrolom grafu:** _(Iz nacrtanog kontrolnog grafa raspisati sve moguće putanje izvršenja koda na osnovu kojih će u nastavku biti kreirani testni slučajevi)_
   | ID | Putanja |
   |:---:|:---|
@@ -101,14 +101,12 @@ Proširenje nije potrebno: metoda ima V(G) = 13 (ručno), odnosno 18 (Code Metri
 ### 2.3. Dokaz izvršavanja i pokrivenosti
 
 **Screenshot Test Runner-a i Code Coverage alata:**
-![alt text](dodatak_izvjestaju/Amir_Džafić/slika3.png)
-![alt text](dodatak_izvjestaju/Amir_Džafić/slika4.png)
+![alt text](dodatak_izvjestaja/Amir_Džafić/slika3.png)
+![alt text](dodatak_izvjestaja/Amir_Džafić/slika4.png)
 
 ---
 
 ## 3. Code Tuning (Optimizacija performansi)
-
-**Alat korišten za mjerenje:** BenchmarkDotNet 0.15.8 (`[MemoryDiagnoser]`, .NET 10.0.16, Release), po 100 i 1000 redova CSV-a (svaki 10. red neispravan, ostali ispravni i različiti)
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
@@ -131,27 +129,32 @@ Proširenje nije potrebno: metoda ima V(G) = 13 (ručno), odnosno 18 (Code Metri
 
 ## 4. Refaktoring
 
-**Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+**Finalni Git commit hash (nakon refaktoringa):** `dbcc81e`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
-| Redni br. | Naziv refaktoring tehnike     | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu                      |
-| :-------: | :---------------------------- | :------------------------------------ | :----------------------------------------------- |
-|  **1.**   | `[npr. Extract Method]`       | `[npr. Stavka 4 - Preduga metoda]`    | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-|  **2.**   | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]`  | `[Uvedene konstante za koeficijente]`            |
-|  **3.**   | `[...]`                       | `[...]`                               | `[...]`                                          |
+| Redni br. | Naziv refaktoring tehnike                                                                        | Stavka iz checkliste (Predavanje 8-1)   | Kratki opis promjene u kodu                                                                                                                        |
+| :-------: | :----------------------------------------------------------------------------------------------- | :-------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+|     1     | Replace a magic number with a named constant                                                     | Data Level Refactorings (slajd 18)      | Brojevi 7, 5, 1000, 2, 500, 4 i indeksi polja zamijenjeni konstantama (`MinBrojPolja`, `MaxDuzinaPitanja`...), a poruke grešaka string konstantama |
+|     2     | Extract a routine                                                                                | Routine Level Refactorings (slajd 24)   | Validacija ulaza izdvojena u `ProvjeriUlaz`                                                                                                        |
+|     3     | Move a complex boolean expression into a well-named boolean function                             | Statement Level Refactorings (slajd 21) | `file == null \|\| fileLength == 0` je `NemaSadrzaja`                                                                                              |
+|     4     | Extract a routine                                                                                | Routine Level Refactorings              | Čitanje redova izdvojeno u `CitajRedoveBezZaglavlja`, nestala zastavica `prviRed`                                                                  |
+|     5     | Extract a routine                                                                                | Routine Level Refactorings              | Tijelo petlje izdvojeno u `ObradiRed`, uz `PregledajOdgovore`, `NormalizujOdgovore`, `ParsirajTezinu`, `DodajPitanjeSaOdgovorima`                  |
+|     6     | Introduce an intermediate variable                                                               | Data Level Refactorings                 | Uvedena varijabla `pitanjeVecPostoji`                                                                                                              |
+|     7     | Move a complex boolean expression into a well-named function + Decompose a boolean expression    | Statement Level Refactorings            | Veliki `if` sa četiri uslova postao `JeRedValidan` s imenovanim dijelovima u pozitivnom obliku                                                     |
+|     8     | Use break or return instead of a loop control variable                                           | Statement Level Refactorings            | Zastavica `neispravanOdgovor` zamijenjena s `return false`                                                                                         |
+|     9     | Replace a traditional record with a data class + Pass a whole object rather than specific fields | Data Level / Routine Level Refactorings | Parametri uvoza objedinjeni u klasu `KontekstUvoza`                                                                                                |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
-| Metrika (Code Metrics)                | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
-| :------------------------------------ | :---------------------------: | :---------------------------: | :-----------------: |
-| **Ciklomatska kompleksnost ($V(G)$)** |           `[broj]`            |           `[broj]`            |     `[npr. -4]`     |
-| **Broj linija koda (LOC)**            |           `[broj]`            |           `[broj]`            |    `[npr. -12]`     |
-| **Indeks održavanja (MI)**            |           `[broj]`            |           `[broj]`            |    `[npr. +15]`     |
+| Metrika (Code Metrics)              | Poslije Code Tuninga (`ImportCsv3`) | Poslije Refaktoringa (`ImportCsv4`) | Promjena (Δ) |
+| :---------------------------------- | :---------------------------------: | :---------------------------------: | :----------: |
+| **Ciklomatska kompleksnost (V(G))** |                 26                  |                  4                  |     −22      |
+| **Broj linija koda (LOC, izvorni)** |                 147                 |                 39                  |     −108     |
+| **Indeks održavanja (MI)**          |                 33                  |                 61                  |     +28      |
 
-**Screenshot finalnog stanja Code Metrics alata:**
-`(slika)`
+**Screenshot finalnog stanja Code Metrics alata:** ![Code Metrics](dodatak_izvjestaja/Amir_Džafić/codemetricsrefaktoringa.png)
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+**Kratka analiza:** Refaktoring je glavnu metodu sveo s V(G) 26 na 4 i podigao indeks održavanja s 33 na 61, jer su čitanje, validacija, normalizacija i snimanje razdvojeni u metode s jednom odgovornošću (najveća ima V(G) = 5), a magični brojevi i složeni uslovi zamijenjeni konstantama i imenovanim funkcijama. Zbir kompleksnosti svih metoda je porastao (oko 38), ali je svaki dio razumljiv i može se zasebno testirati. Ponašanje je ostalo isto (testovi ekvivalencije prolaze), a benchmark pokazuje da su performanse ostale na nivou `ImportCsv3` (1.927 prema 1.943 µs za 1000 redova, memorija 1.706 prema 1.705 KB).
