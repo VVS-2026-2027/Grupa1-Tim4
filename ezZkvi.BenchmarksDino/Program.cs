@@ -25,6 +25,7 @@ public class FinishSimulationBenchmarks
     private readonly List<KvizSesijaPitanje> _stavke = new();
     private readonly List<Odgovor> _odgovori = new();
     private readonly List<StudentStatistika> _statistike = new();
+    private SimulacijaPodaci _podaci = null!;
 
     [GlobalSetup]
     public void Setup()
@@ -69,6 +70,11 @@ public class FinishSimulationBenchmarks
         {
             _stavke.Add(new KvizSesijaPitanje { ID = 100000 + i, KvizSesijaId = 2 + i % 5, PitanjeId = i % BrojPitanja + 1, RedniBroj = i });
         }
+
+        _podaci = new SimulacijaPodaci
+        {
+            KvizSesije = _sesije, KvizSesijaPitanja = _stavke, Odgovori = _odgovori, StudentStatistike = _statistike
+        };
     }
 
     [Benchmark(Baseline = true)]
@@ -97,5 +103,12 @@ public class FinishSimulationBenchmarks
     {
         _sesija.Status = StatusSesije.U_TOKU;
         return FinishSimulationTuning.FinishSimulation3(1, "s", _sesije, _stavke, _odgovori, _statistike, Sada);
+    }
+
+    [Benchmark]
+    public object? FinishSimulation4()
+    {
+        _sesija.Status = StatusSesije.U_TOKU;
+        return FinishSimulationRefaktoring.FinishSimulation4(1, "s", _podaci, Sada);
     }
 }

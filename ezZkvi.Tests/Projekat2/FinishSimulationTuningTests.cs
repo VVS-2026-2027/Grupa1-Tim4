@@ -166,5 +166,21 @@ namespace ezZkvi.Tests.Projekat2
         // Regresija: FinishSimulation3 (jamming) daje isti rezultat i iste izmjene kao baseline na 2000 ulaza
         [TestMethod]
         public void FinishSimulation3_IstoKaoBaseline() => UporediSaBaseline(FinishSimulationTuning.FinishSimulation3);
+
+        // Refaktorisana verzija prima liste kroz jedan objekat (SimulacijaPodaci), pa se poziva preko adaptera
+        private static SimulacijaRezultatViewModel? FinishSimulation4Adapter(
+            int kvizSesijaId, string? userId, List<KvizSesija> kvizSesije, List<KvizSesijaPitanje> kvizSesijaPitanja,
+            List<Odgovor> odgovori, List<StudentStatistika> studentStatistike, DateTime sada) =>
+            FinishSimulationRefaktoring.FinishSimulation4(kvizSesijaId, userId, new SimulacijaPodaci
+            {
+                KvizSesije = kvizSesije,
+                KvizSesijaPitanja = kvizSesijaPitanja,
+                Odgovori = odgovori,
+                StudentStatistike = studentStatistike
+            }, sada);
+
+        // Regresija: FinishSimulation4 (refaktoring) daje isti rezultat i iste izmjene kao baseline na 2000 ulaza
+        [TestMethod]
+        public void FinishSimulation4_IstoKaoBaseline() => UporediSaBaseline(FinishSimulation4Adapter);
     }
 }
