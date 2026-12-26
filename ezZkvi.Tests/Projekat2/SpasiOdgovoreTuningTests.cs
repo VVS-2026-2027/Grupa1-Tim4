@@ -72,15 +72,19 @@ namespace ezZkvi.Tests.Projekat2
             }
         }
 
+        // Regresija: SpasiOdgovoreIzForme1 daje isti ishod kao baseline na 2000 ulaza
         [TestMethod]
         public void SpasiOdgovoreIzForme1_IstoKaoBaseline() => UporediSaBaseline(SpasiOdgovoreTuning.SpasiOdgovoreIzForme1);
 
+        // Regresija: SpasiOdgovoreIzForme2 daje isti ishod kao baseline na 2000 ulaza
         [TestMethod]
         public void SpasiOdgovoreIzForme2_IstoKaoBaseline() => UporediSaBaseline(SpasiOdgovoreTuning.SpasiOdgovoreIzForme2);
 
+        // Regresija: SpasiOdgovoreIzForme3 daje isti ishod kao baseline na 2000 ulaza
         [TestMethod]
         public void SpasiOdgovoreIzForme3_IstoKaoBaseline() => UporediSaBaseline(SpasiOdgovoreTuning.SpasiOdgovoreIzForme3);
 
+        // Regresija: SpasiOdgovoreIzForme4 daje isti ishod kao baseline na 2000 ulaza
         [TestMethod]
         public void SpasiOdgovoreIzForme4_IstoKaoBaseline() => UporediSaBaseline(SpasiOdgovoreTuning.SpasiOdgovoreIzForme4);
     }

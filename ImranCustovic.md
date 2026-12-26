@@ -31,7 +31,11 @@ Metrike se odnose na `SpasiOdgovoreIzForme0`.
 - **Rukom nacrtan kontrolni graf (CFG):**
   ![Kontrolni graf](dodatak_izvjestaja/Imran_Čustović/graf.jpg)
 - **Screenshot IDE Code Metrics alata:**
-  ![Code Metrics](dodatak_izvjestaja/Imran_Čustović/metrike_baseline.png)
+  ![Code Metrics](dodatak_izvjestaja/Imran_Čustović/metrike_sve_verzije.png)
+  (Visual Studio Code Metrics prikazuje cijelo rješenje u jednoj tabeli, pa ovaj isti screenshot
+  sadrži i baseline i tuning i refaktoring verzije odjednom: SpasiOdgovoreIzForme0 (V(G)=17,
+  MI=42), SpasiOdgovoreIzForme3 (V(G)=24, MI=42) i SpasiOdgovoreIzForme4 (V(G)=5, MI=61). Zato se
+  ista slika referencira i u dijelovima 3.1 i 4.2.)
 - **Raspisane putanje u kontrolnom grafu:**
 
 | ID | Putanja |
@@ -67,7 +71,7 @@ Metrike se odnose na `SpasiOdgovoreIzForme0`.
 | **MCDC coverage** | Da, djelimično | Primijenjen na čvorove 2 i 11. U čvoru 12 nije moguć zbog istog neizvodljivog uslova. | `Branch_MCDC_NemaSesije_NemaPodataka`, `MCDC_OdgovoriNull_NemaPodataka`, `MCDC_PraznaListaOdgovora_NemaPodataka`, `Branch_MCDC_PitanjeNijeUSesiji_NistaSpaseno`, `MCDC_PitanjeVecOdgovoreno_NeMijenjaOdgovor`, `MCDC_PitanjePreskoceno_NistaSpaseno` |
 | **Loop coverage** | Da, djelimično | Nula prolaza nije izvodljivo (putanja P9). Pokriveni su 1, 2 i 500 prolaza i izlaz preko `break`. | `Loop_DvaProlaza_SpasavaDrugoPitanje`, `Loop_BreakPoslijeUpisa_SpasavaSamoJedanOdgovor`, `Loop_PetStotinaProlaza_SpasavaZadnjePitanje`; jedan prolaz: `Statement_Path_TacanOdgovor_UpisujePozitivneBodove` |
 | **Data flow coverage** | Da | / | `DataFlow_DvaOdgovoraNaIstoPitanje_VaziZadnji`, `DataFlow_StavkeNisuSortirane_PrvoPitanjePoRednomBroju`, `DataFlow_StavkeDrugeSesije_OstajuNetaknute` |
-| **Path coverage** | Ne | Broj putanja raste s brojem prolaza kroz petlju, pa je pokriven bazni skup: 8 izvodljivih od 10 putanja. | P1–P8, vidi 2.2 |
+| **Path coverage** | Da, djelimično | Pokriven je bazni skup nezavisnih putanja (V(G) = 10; 8 izvodljivih, P9 i P10 neizvodljive). Potpuni path coverage nije izvodljiv jer broj putanja raste s brojem prolaza kroz petlju. | P1–P8, vidi 2.2 |
 
 ### 2.2. Dizajnirani testni slučajevi (Pregled)
 
@@ -121,7 +125,8 @@ Pokrivenost metode `SpasiOdgovoreIzForme0`: linije 100 %, grane 97 % (33/34). Ne
 | **3. Jedan prolaz umjesto LINQ-a i sortiranja** | `d829f4b` | `OrderBy` je zamijenjen traženjem minimuma, a `Where/GroupBy/Last` prolazom unazad, bez pomoćnih lista. | 0,17 µs; 0,54 µs; 6,08 µs | 136 B; 136 B; 136 B | 24 | 42 |
 
 ![Benchmark](dodatak_izvjestaja/Imran_Čustović/benchmark.png)
-![Code Metrics nakon tuninga](dodatak_izvjestaja/Imran_Čustović/metrike_tuning.png)
+![Code Metrics nakon tuninga](dodatak_izvjestaja/Imran_Čustović/metrike_sve_verzije.png)
+(ista slika kao u 1.2 – vidi napomenu tamo o redu SpasiOdgovoreIzForme3)
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
@@ -154,7 +159,8 @@ Pokrivenost metode `SpasiOdgovoreIzForme0`: linije 100 %, grane 97 % (33/34). Ne
 | **Broj linija koda (LOC, izvorni)** | 89 | 31 | −58 |
 | **Indeks održavanja (MI)** | 42 | 61 | +19 |
 
-**Screenshot finalnog stanja Code Metrics alata:** ![Code Metrics](dodatak_izvjestaja/Imran_Čustović/metrike_refaktoring.png)
+**Screenshot finalnog stanja Code Metrics alata:** ![Code Metrics](dodatak_izvjestaja/Imran_Čustović/metrike_sve_verzije.png)
+(ista slika kao u 1.2 – vidi napomenu tamo o redu SpasiOdgovoreIzForme4)
 
 ### 4.3. Zaključak o refaktoringu
 
