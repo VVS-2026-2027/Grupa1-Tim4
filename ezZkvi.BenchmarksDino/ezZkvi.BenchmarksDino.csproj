@@ -7,12 +7,20 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!--
+    ezZkvi se ne referencira kao projekat: njegov paket Microsoft.VisualStudio.Web.CodeGeneration.Design
+    traži Roslyn (Microsoft.CodeAnalysis.Common) tačno 4.8.0, a BenchmarkDotNet 0.15.8 traži 4.14.0 (greška NU1107).
+    Zato se kompajliraju samo izvorni fajlovi koje metode FinishSimulation0-4 koriste (isti kod kao u aplikaciji).
+  -->
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ezZkvi\ezZkvi.csproj" />
+    <Compile Include="..\ezZkvi\Projekat2\FinishSimulation*.cs" Link="Izvor\Projekat2\%(Filename)%(Extension)" />
+    <Compile Include="..\ezZkvi\Models\KvizSesija.cs;..\ezZkvi\Models\KvizSesijaPitanje.cs;..\ezZkvi\Models\Odgovor.cs;..\ezZkvi\Models\StudentStatistika.cs;..\ezZkvi\Models\StatusSesije.cs;..\ezZkvi\Models\Pitanje.cs;..\ezZkvi\Models\Predmet.cs;..\ezZkvi\Models\Oblast.cs;..\ezZkvi\Models\Tezina.cs" Link="Izvor\Models\%(Filename)%(Extension)" />
+    <Compile Include="..\ezZkvi\ViewModels\SimulacijaKvizaViewModel.cs" Link="Izvor\ViewModels\%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
